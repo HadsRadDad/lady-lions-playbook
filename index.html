@@ -2,17 +2,26 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#4e5b31" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Lady Lions" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <title>12U Lady Lions - Team Video Playbook</title>
     <style>
-      /* Color Palette Variables */
+      /* Color Palette Variables (Dark Mode) */
       :root {
         --primary-olive: #4e5b31;
         --accent-gold: #b3a369;
         --soft-sage: #bbc592;
-        --bg-light: #f8f9f6;
-        --text-dark: #1e2412;
+        --bg-page: #11140e;
+        --bg-surface: #181c14;
+        --bg-elevated: #21261b;
+        --border-subtle: #313928;
+        --text-light: #f0f3eb;
+        --text-muted: #c2cab6;
         --white: #ffffff;
       }
 
@@ -25,47 +34,48 @@
           Arial, sans-serif;
       }
 
+      html,
       body {
-        background-color: transparent;
-        color: var(--text-dark);
-        padding: 12px;
+        height: 100%;
+        width: 100%;
+        background-color: var(--bg-page);
+        color: var(--text-light);
       }
 
-      /* Main Container */
+      /* Full-Screen App Container */
       .playbook-container {
-        max-width: 1100px;
-        margin: 0 auto;
-        background: var(--white);
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-        border: 2px solid var(--primary-olive);
+        min-height: 100dvh;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg-surface);
       }
 
       /* Header Banner */
       .playbook-header {
         background-color: var(--primary-olive);
         color: var(--white);
-        padding: 18px 24px;
+        padding: 16px 24px;
         border-bottom: 4px solid var(--accent-gold);
         display: flex;
         justify-content: space-between;
         align-items: center;
         flex-wrap: wrap;
         gap: 10px;
+        flex-shrink: 0;
       }
 
       .playbook-header h1 {
-        font-size: 1.5rem;
+        font-size: 1.4rem;
         letter-spacing: 0.5px;
         text-transform: uppercase;
       }
 
       .playbook-header span {
         background-color: var(--accent-gold);
-        color: var(--text-dark);
+        color: #161911;
         font-weight: 700;
-        font-size: 0.85rem;
+        font-size: 0.8rem;
         padding: 4px 12px;
         border-radius: 20px;
         text-transform: uppercase;
@@ -74,15 +84,16 @@
       /* Main Split Layout */
       .playbook-body {
         display: flex;
+        flex: 1;
         flex-wrap: wrap;
       }
 
       /* Left Navigation Sidebar */
       .sidebar {
-        width: 300px;
-        background-color: var(--bg-light);
-        border-right: 2px solid var(--soft-sage);
-        padding: 16px;
+        width: 320px;
+        background-color: var(--bg-elevated);
+        border-left: 2px solid var(--border-subtle);
+        padding: 18px;
         flex-shrink: 0;
       }
 
@@ -95,7 +106,7 @@
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 1px;
-        color: var(--primary-olive);
+        color: #161911;
         background-color: var(--soft-sage);
         padding: 6px 12px;
         border-radius: 6px;
@@ -109,27 +120,27 @@
       .play-btn {
         width: 100%;
         text-align: left;
-        background: var(--white);
-        border: 1px solid #dce2d0;
-        padding: 10px 14px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        padding: 11px 14px;
         margin-bottom: 6px;
         border-radius: 6px;
         font-size: 0.95rem;
         font-weight: 600;
-        color: var(--text-dark);
+        color: var(--text-light);
         cursor: pointer;
         transition: all 0.2s ease;
       }
 
       .play-btn:hover {
-        background-color: #eef2e6;
-        border-color: var(--primary-olive);
+        background-color: #293022;
+        border-color: var(--soft-sage);
       }
 
       .play-btn.active {
         background-color: var(--primary-olive);
         color: var(--white);
-        border-color: var(--primary-olive);
+        border-color: var(--accent-gold);
         border-left: 5px solid var(--accent-gold);
       }
 
@@ -137,8 +148,10 @@
       .viewer-area {
         flex: 1;
         min-width: 320px;
-        padding: 24px;
-        background-color: var(--white);
+        padding: 24px 32px;
+        background-color: var(--bg-surface);
+        display: flex;
+        flex-direction: column;
       }
 
       .current-play-meta {
@@ -150,7 +163,7 @@
         font-size: 0.75rem;
         font-weight: 700;
         text-transform: uppercase;
-        color: var(--primary-olive);
+        color: #161911;
         background-color: var(--soft-sage);
         padding: 3px 10px;
         border-radius: 4px;
@@ -159,39 +172,32 @@
 
       .current-play-title {
         font-size: 1.4rem;
-        color: var(--primary-olive);
+        color: var(--accent-gold);
         font-weight: 700;
       }
 
-      /* Responsive 16:9 YouTube Video Wrapper */
+      /* Responsive 16:9 Video Wrapper */
       .video-wrapper {
         position: relative;
         width: 100%;
+        max-width: 960px;
         aspect-ratio: 16 / 9;
         background-color: #000000;
         border-radius: 8px;
-        /* overflow: hidden; */
-        border: 2px solid var(--soft-sage);
+        overflow: hidden;
+        border: 2px solid var(--border-subtle);
         margin-bottom: 18px;
-      }
-
-      /* Shift iframe vertically to crop out YouTube's top title/channel bar */
-      .video-wrapper iframe {
-        /* position: absolute;
-        top: -80px;
-        left: 0; */
-        width: 100%;
-        height: calc(100% + 160px);
-        border: 0;
       }
 
       /* Coach's Cues Box */
       .cues-box {
-        background-color: var(--bg-light);
+        width: 100%;
+        max-width: 960px;
+        background-color: var(--bg-elevated);
         border-left: 5px solid var(--accent-gold);
-        border-top: 1px solid var(--soft-sage);
-        border-right: 1px solid var(--soft-sage);
-        border-bottom: 1px solid var(--soft-sage);
+        border-top: 1px solid var(--border-subtle);
+        border-right: 1px solid var(--border-subtle);
+        border-bottom: 1px solid var(--border-subtle);
         border-radius: 6px;
         padding: 16px;
       }
@@ -200,7 +206,7 @@
         font-size: 0.9rem;
         font-weight: 800;
         text-transform: uppercase;
-        color: var(--primary-olive);
+        color: var(--soft-sage);
         margin-bottom: 6px;
         letter-spacing: 0.5px;
       }
@@ -208,35 +214,114 @@
       .cues-text {
         font-size: 0.95rem;
         line-height: 1.5;
-        color: var(--text-dark);
+        color: var(--text-muted);
         white-space: pre-line;
       }
 
       video {
-        height: stretch;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* Install App Banner */
+      .install-banner {
+        display: none;
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 24px);
+        max-width: 520px;
+        background-color: var(--bg-elevated);
+        border: 2px solid var(--accent-gold);
+        border-radius: 12px;
+        padding: 14px 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+        z-index: 9999;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .install-banner.visible {
+        display: flex;
+      }
+
+      .install-info {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .install-title {
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: var(--accent-gold);
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+
+      .install-desc {
+        font-size: 0.85rem;
+        color: var(--text-light);
+        line-height: 1.35;
+      }
+
+      .install-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .install-action-btn {
+        background-color: var(--accent-gold);
+        color: #161911;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 800;
+        cursor: pointer;
+        text-transform: uppercase;
+      }
+
+      .install-close-btn {
+        background: transparent;
+        border: 1px solid var(--border-subtle);
+        color: var(--text-muted);
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
 
       /* Responsive Mobile Stacking */
       @media (max-width: 768px) {
-        body {
-          padding: 4px;
+        .playbook-header {
+          padding: 14px 16px;
+        }
+        .playbook-header h1 {
+          font-size: 1.2rem;
         }
         .sidebar {
           width: 100%;
-          border-right: none;
-          border-bottom: 2px solid var(--soft-sage);
+          border-left: none;
+          border-top: 2px solid var(--border-subtle);
+          padding: 14px;
         }
         .viewer-area {
-          padding: 14px 10px;
+          padding: 14px 12px;
           min-width: 100%;
         }
         .video-wrapper {
           border-radius: 6px;
         }
-        /* .video-wrapper iframe {
-          top: -68px;
-          height: calc(100% + 136px);
-        } */
       }
     </style>
   </head>
@@ -283,6 +368,24 @@
         </div>
         <!-- Left Navigation Menu -->
         <div class="sidebar" id="menu-container"></div>
+      </div>
+    </div>
+
+    <!-- Mobile / Desktop Web App Install Prompt Banner -->
+    <div class="install-banner" id="install-banner" role="region" aria-label="Install Playbook App">
+      <div class="install-info">
+        <div class="install-title">Install Lady Lions App</div>
+        <div class="install-desc" id="install-desc">
+          Add the playbook to your home screen for quick 1-tap access.
+        </div>
+      </div>
+      <div class="install-actions">
+        <button class="install-action-btn" id="install-btn" type="button">
+          Install
+        </button>
+        <button class="install-close-btn" id="install-close-btn" type="button" aria-label="Dismiss">
+          ✕
+        </button>
       </div>
     </div>
 
@@ -491,8 +594,117 @@
         }
       }
 
+      /**
+       * Generates an inline Web App Manifest & App Icon + handles Android/iOS install prompts
+       */
+      function setupInstallPrompt() {
+        try {
+          // 1. Generate a crisp 192x192 Lady Lions app icon on a hidden canvas
+          const canvas = document.createElement("canvas");
+          canvas.width = 192;
+          canvas.height = 192;
+          const ctx = canvas.getContext("2d");
+          if (ctx) {
+            ctx.fillStyle = "#4e5b31";
+            ctx.fillRect(0, 0, 192, 192);
+            ctx.strokeStyle = "#b3a369";
+            ctx.lineWidth = 12;
+            ctx.strokeRect(10, 10, 172, 172);
+            ctx.fillStyle = "#b3a369";
+            ctx.font = "bold 46px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("12U", 96, 86);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 32px sans-serif";
+            ctx.fillText("LIONS", 96, 132);
+
+            const iconDataUrl = canvas.toDataURL("image/png");
+
+            // Attach Apple Touch Icon dynamically
+            const appleIcon = document.createElement("link");
+            appleIcon.rel = "apple-touch-icon";
+            appleIcon.href = iconDataUrl;
+            document.head.appendChild(appleIcon);
+
+            // Attach inline Web App Manifest so Chrome/Android allows native install
+            const manifest = {
+              name: "12U Lady Lions Playbook",
+              short_name: "Lady Lions",
+              start_url: window.location.href,
+              display: "standalone",
+              background_color: "#11140e",
+              theme_color: "#4e5b31",
+              icons: [
+                {
+                  src: iconDataUrl,
+                  sizes: "192x192",
+                  type: "image/png",
+                },
+              ],
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifest)], {
+              type: "application/manifest+json",
+            });
+            const manifestLink = document.createElement("link");
+            manifestLink.rel = "manifest";
+            manifestLink.href = URL.createObjectURL(manifestBlob);
+            document.head.appendChild(manifestLink);
+          }
+
+          // 2. Manage Install Banner Display (Android/Chrome vs. iPhone/iPad Safari)
+          const banner = document.getElementById("install-banner");
+          const installBtn = document.getElementById("install-btn");
+          const closeBtn = document.getElementById("install-close-btn");
+          const installDesc = document.getElementById("install-desc");
+
+          // Do not show if already installed/running in standalone mode or dismissed this session
+          const isStandalone =
+            window.matchMedia("(display-mode: standalone)").matches ||
+            window.navigator.standalone === true;
+          if (isStandalone || sessionStorage.getItem("playbookInstallDismissed")) {
+            return;
+          }
+
+          let deferredPrompt = null;
+
+          // Android / Desktop Chrome native install prompt event
+          window.addEventListener("beforeinstallprompt", (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installBtn.style.display = "inline-block";
+            banner.classList.add("visible");
+          });
+
+          installBtn.addEventListener("click", async () => {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            banner.classList.remove("visible");
+          });
+
+          // iOS Safari detection (shows instructions since iOS doesn't support beforeinstallprompt)
+          const isIOS =
+            /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+          if (isIOS) {
+            installBtn.style.display = "none";
+            installDesc.innerHTML =
+              "Tap the <strong>Share</strong> button at the bottom of Safari, then select <strong>Add to Home Screen</strong>.";
+            banner.classList.add("visible");
+          }
+
+          closeBtn.addEventListener("click", () => {
+            banner.classList.remove("visible");
+            sessionStorage.setItem("playbookInstallDismissed", "true");
+          });
+        } catch (error) {
+          console.error("Install prompt setup skipped:", error);
+        }
+      }
+
       // Initialize on page load
       buildMenu();
+      setupInstallPrompt();
     </script>
   </body>
 </html>
