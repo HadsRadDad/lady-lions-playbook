@@ -212,6 +212,10 @@
         white-space: pre-line;
       }
 
+      video {
+        height: stretch;
+      }
+
       /* Responsive Mobile Stacking */
       @media (max-width: 768px) {
         body {
@@ -256,22 +260,18 @@
           </div>
 
           <div class="video-wrapper">
-            <iframe
-              id="youtube-video-player"
-              src=""
+            <video
+              id="native-video-player"
+              controls
+              loop
+              autoplay
+              muted
+              playsinline
+              width="100%"
+              src="./videos/1-3-1.mp4"
               title="12U Lady Lions Play Video"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allow="
-                accelerometer;
-                autoplay;
-                clipboard-write;
-                encrypted-media;
-                gyroscope;
-                picture-in-picture;
-                web-share;
-              "
-              allowfullscreen
-            ></iframe>
+              type="video/mp4"
+            ></video>
           </div>
 
           <div class="cues-box">
@@ -302,6 +302,7 @@
         {
           category: "Offense",
           title: "Power 1",
+          videoFile: "videos/Power 1.mp4",
           youtubeId: "clveb_S3yog",
           cues: "",
           isDefault: true,
@@ -311,6 +312,7 @@
           category: "Offense",
           title: "Base 1",
           youtubeId: "DzhcoucNwN0",
+          videoFile: "videos/Base 1.mp4",
           cues: "• This will be option 1.\n• Pass, cut hard to the rim, and fill the open spot.\n• Look for backdoor cuts if defenders overplay the passing lanes.",
           isDefault: false,
         },
@@ -318,6 +320,7 @@
           category: "Offense",
           title: "Flex Zone",
           youtubeId: "my0UejlI2QE",
+          videoFile: "videos/Flex Zone.mp4",
           cues: "• This is our option 2 offense",
           isDefault: false,
         },
@@ -332,6 +335,7 @@
           category: "Offense",
           title: "Flex 1",
           youtubeId: "iMaLcfxtokQ",
+          videoFile: "videos/Flex 1.mp4",
           cues: "• This is our option 4 offense",
           isDefault: false,
         },
@@ -340,6 +344,7 @@
           category: "Offense",
           title: "Press Break 1",
           youtubeId: "Y9x9-DDUn54",
+          videoFile: "videos/Press Break 1.mp4",
           cues: "• This wil be our default Press Break.",
           isDefault: false,
         },
@@ -349,6 +354,7 @@
           category: "Defense",
           title: "1-3-1",
           youtubeId: "A-lUVzP0NIo",
+          videoFile: "videos/1-3-1.mp4",
           cues: "• This is our option 1 defense.",
           isDefault: false,
         },
@@ -357,6 +363,7 @@
           category: "Defense",
           title: "Man-D (Base)",
           youtubeId: "nQws_Lvnoz4",
+          videoFile: "videos/Man-D Base.mp4",
           cues: "• This is our option 1 defense.",
           isDefault: false,
         },
@@ -366,6 +373,7 @@
           category: "Inbound",
           title: "Box 1",
           youtubeId: "L5hIm_ASzCI",
+          videoFile: "videos/Box 1.mp4",
           cues: "• This is our option 1 under the goal inbound.",
           isDefault: false,
         },
@@ -373,6 +381,7 @@
           category: "Inbound",
           title: "Stack",
           youtubeId: "Zt8D1T7_KFs",
+          videoFile: "videos/Stack.mp4",
           cues: "• This is our option 2 under the goal inbound play.",
           isDefault: false,
         },
@@ -380,6 +389,7 @@
           category: "Inbound",
           title: "Side Box 1",
           youtubeId: "SjmaqwWIq0k",
+          videoFile: "videos/Side Box 1.mp4",
           cues: "• This is our option 1 side inbound play.",
           isDefault: false,
         },
@@ -389,9 +399,7 @@
       // APPLICATION LOGIC
       // =========================================================================
       const menuContainer = document.getElementById("menu-container");
-      const youtubeVideoPlayer = document.getElementById(
-        "youtube-video-player",
-      );
+      const nativeVideoPlayer = document.getElementById("native-video-player");
       const displayTitle = document.getElementById("display-title");
       const displayCategory = document.getElementById("display-category");
       const displayCues = document.getElementById("display-cues");
@@ -399,24 +407,7 @@
       let buttonElements = [];
 
       /**
-       * Resolves the safest origin string for iOS Safari / Google Sites nested iframes
-       */
-      function getSafeOrigin() {
-        try {
-          if (document.referrer) {
-            return new URL(document.referrer).origin;
-          }
-          if (window.location.origin && window.location.origin !== "null") {
-            return window.location.origin;
-          }
-        } catch (e) {
-          // Ignore URL parse errors on sandboxed frames
-        }
-        return "https://sites.google.com";
-      }
-
-      /**
-       * Loads the selected play into the looping YouTube player and updates the UI
+       * Loads the selected .mp4 play into the looping native HTML5 video player
        */
       function loadPlay(index) {
         try {
@@ -438,15 +429,19 @@
           displayCues.textContent =
             play.cues || "No coaching cues added for this play.";
 
-          const cleanId = play.youtubeId.trim();
-          const safeOrigin = encodeURIComponent(getSafeOrigin());
-
-          // Include enablejsapi=1 and explicit origin for iOS Safari WebKit compatibility
-          youtubeVideoPlayer.src = `https://www.youtube.com/embed/${cleanId}?loop=1&playlist=${cleanId}&rel=0&playsinline=1&enablejsapi=1&origin=${safeOrigin}`;
+          // Load and auto-play the looping MP4 video
+          nativeVideoPlayer.src = play.videoFile.trim();
+          nativeVideoPlayer.load();
+          const playPromise = nativeVideoPlayer.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => {
+              // Autoplay fallback if browser blocks initial playback before tap
+            });
+          }
         } catch (error) {
           console.error("Error loading play:", error);
           displayCues.textContent =
-            "Unable to load video. Please verify the YouTube Video ID.";
+            "Unable to load video. Please verify the MP4 file path.";
         }
       }
 
