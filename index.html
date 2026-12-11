@@ -185,26 +185,6 @@
         border: 0;
       }
 
-      /* Subtle fallback link for strict iOS Safari privacy settings */
-      .ios-fallback-bar {
-        text-align: right;
-        margin-top: -12px;
-        margin-bottom: 14px;
-      }
-
-      .ios-fallback-link {
-        font-size: 0.78rem;
-        color: var(--primary-olive);
-        text-decoration: none;
-        font-weight: 600;
-        opacity: 0.85;
-      }
-
-      .ios-fallback-link:hover {
-        text-decoration: underline;
-        opacity: 1;
-      }
-
       /* Coach's Cues Box */
       .cues-box {
         background-color: var(--bg-light);
@@ -294,17 +274,6 @@
             ></iframe>
           </div>
 
-          <div class="ios-fallback-bar">
-            <a
-              id="youtube-direct-link"
-              class="ios-fallback-link"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Video not loading on iPhone? Open in YouTube ↗</a
-            >
-          </div>
-
           <div class="cues-box">
             <div class="cues-title">Coach's Cues &amp; Key Reads</div>
             <div class="cues-text" id="display-cues">
@@ -392,7 +361,6 @@
       const youtubeVideoPlayer = document.getElementById(
         "youtube-video-player",
       );
-      const youtubeDirectLink = document.getElementById("youtube-direct-link");
       const displayTitle = document.getElementById("display-title");
       const displayCategory = document.getElementById("display-category");
       const displayCues = document.getElementById("display-cues");
@@ -444,7 +412,6 @@
 
           // Include enablejsapi=1 and explicit origin for iOS Safari WebKit compatibility
           youtubeVideoPlayer.src = `https://www.youtube.com/embed/${cleanId}?loop=1&playlist=${cleanId}&rel=0&playsinline=1&enablejsapi=1&origin=${safeOrigin}`;
-          youtubeDirectLink.href = `https://youtu.be/${cleanId}`;
         } catch (error) {
           console.error("Error loading play:", error);
           displayCues.textContent =
