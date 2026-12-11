@@ -2,11 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#4e5b31" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
     <meta name="apple-mobile-web-app-title" content="Lady Lions" />
     <meta name="mobile-web-app-capable" content="yes" />
     <title>12U Lady Lions - Team Video Playbook</title>
@@ -360,7 +366,7 @@
           </div>
 
           <div class="cues-box">
-            <div class="cues-title">Coach's Cues &amp; Key Reads</div>
+            <div class="cues-title">Coach's Notes</div>
             <div class="cues-text" id="display-cues">
               Select a play to view coaching notes.
             </div>
@@ -372,18 +378,28 @@
     </div>
 
     <!-- Mobile / Desktop Web App Install Prompt Banner -->
-    <div class="install-banner" id="install-banner" role="region" aria-label="Install Playbook App">
+    <div
+      class="install-banner"
+      id="install-banner"
+      role="region"
+      aria-label="Install Playbook App"
+    >
       <div class="install-info">
         <div class="install-title">Install Lady Lions App</div>
         <div class="install-desc" id="install-desc">
-          Add the playbook to your home screen for quick 1-tap access.
+          Add the playbook to your home screen.
         </div>
       </div>
       <div class="install-actions">
         <button class="install-action-btn" id="install-btn" type="button">
           Install
         </button>
-        <button class="install-close-btn" id="install-close-btn" type="button" aria-label="Dismiss">
+        <button
+          class="install-close-btn"
+          id="install-close-btn"
+          type="button"
+          aria-label="Dismiss"
+        >
           ✕
         </button>
       </div>
@@ -661,7 +677,10 @@
           const isStandalone =
             window.matchMedia("(display-mode: standalone)").matches ||
             window.navigator.standalone === true;
-          if (isStandalone || sessionStorage.getItem("playbookInstallDismissed")) {
+          if (
+            isStandalone ||
+            sessionStorage.getItem("playbookInstallDismissed")
+          ) {
             return;
           }
 
