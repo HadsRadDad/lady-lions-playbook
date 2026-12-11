@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>12U Lady Lions - Team Video Playbook</title>
     <style>
       /* Color Palette Variables */
@@ -174,13 +175,34 @@
         margin-bottom: 18px;
       }
 
+      /* Shift iframe vertically to crop out YouTube's top title/channel bar */
       .video-wrapper iframe {
         position: absolute;
-        top: 0;
+        top: -60px;
         left: 0;
         width: 100%;
-        height: 100%;
+        height: calc(100% + 120px);
         border: 0;
+      }
+
+      /* Subtle fallback link for strict iOS Safari privacy settings */
+      .ios-fallback-bar {
+        text-align: right;
+        margin-top: -12px;
+        margin-bottom: 14px;
+      }
+
+      .ios-fallback-link {
+        font-size: 0.78rem;
+        color: var(--primary-olive);
+        text-decoration: none;
+        font-weight: 600;
+        opacity: 0.85;
+      }
+
+      .ios-fallback-link:hover {
+        text-decoration: underline;
+        opacity: 1;
       }
 
       /* Coach's Cues Box */
@@ -254,6 +276,7 @@
               id="youtube-video-player"
               src=""
               title="12U Lady Lions Play Video"
+              referrerpolicy="strict-origin-when-cross-origin"
               allow="
                 accelerometer;
                 autoplay;
@@ -265,6 +288,17 @@
               "
               allowfullscreen
             ></iframe>
+          </div>
+
+          <div class="ios-fallback-bar">
+            <a
+              id="youtube-direct-link"
+              class="ios-fallback-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Video not loading on iPhone? Open in YouTube ↗</a
+            >
           </div>
 
           <div class="cues-box">
@@ -354,11 +388,29 @@
       const youtubeVideoPlayer = document.getElementById(
         "youtube-video-player",
       );
+      const youtubeDirectLink = document.getElementById("youtube-direct-link");
       const displayTitle = document.getElementById("display-title");
       const displayCategory = document.getElementById("display-category");
       const displayCues = document.getElementById("display-cues");
 
       let buttonElements = [];
+
+      /**
+       * Resolves the safest origin string for iOS Safari / Google Sites nested iframes
+       */
+      function getSafeOrigin() {
+        try {
+          if (document.referrer) {
+            return new URL(document.referrer).origin;
+          }
+          if (window.location.origin && window.location.origin !== "null") {
+            return window.location.origin;
+          }
+        } catch (e) {
+          // Ignore URL parse errors on sandboxed frames
+        }
+        return "https://sites.google.com";
+      }
 
       /**
        * Loads the selected play into the looping YouTube player and updates the UI
@@ -384,8 +436,11 @@
             play.cues || "No coaching cues added for this play.";
 
           const cleanId = play.youtubeId.trim();
-          // YouTube requires both loop=1 and playlist=VIDEO_ID to continuously loop a single video
-          youtubeVideoPlayer.src = `https://www.youtube.com/embed/${cleanId}?loop=1&playlist=${cleanId}&rel=0&modestbranding=1&playsinline=1`;
+          const safeOrigin = encodeURIComponent(getSafeOrigin());
+
+          // Include enablejsapi=1 and explicit origin for iOS Safari WebKit compatibility
+          youtubeVideoPlayer.src = `https://www.youtube.com/embed/${cleanId}?loop=1&playlist=${cleanId}&rel=0&playsinline=1&enablejsapi=1&origin=${safeOrigin}`;
+          youtubeDirectLink.href = `https://youtu.be/${cleanId}`;
         } catch (error) {
           console.error("Error loading play:", error);
           displayCues.textContent =
