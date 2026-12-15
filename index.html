@@ -679,7 +679,6 @@
               setTimeout(() => (offlineStatus.style.display = "none"), 3000);
             } else if (cachedCount > 0) {
               offlineStatus.textContent = `${cachedCount}/${uniqueVideoUrls.length} Saved Offline`;
-              setTimeout(() => (offlineStatus.style.display = "none"), 3000);
             } else {
               offlineStatus.textContent = navigator.onLine
                 ? "Online"
