@@ -77,7 +77,14 @@
         text-transform: uppercase;
       }
 
-      .playbook-header span {
+      .header-badges {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .header-pill {
         background-color: var(--accent-gold);
         color: #161911;
         font-weight: 700;
@@ -85,6 +92,18 @@
         padding: 4px 12px;
         border-radius: 20px;
         text-transform: uppercase;
+      }
+
+      .offline-pill {
+        background-color: rgba(17, 20, 14, 0.45);
+        color: var(--soft-sage);
+        border: 1px solid var(--soft-sage);
+        font-weight: 700;
+        font-size: 0.75rem;
+        padding: 4px 10px;
+        border-radius: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
       }
 
       /* Main Split Layout */
@@ -336,7 +355,12 @@
       <!-- Header -->
       <div class="playbook-header">
         <h1>12U Lady Lions</h1>
-        <span>Team Video Playbook</span>
+        <div class="header-badges">
+          <span class="offline-pill" id="offline-status"
+            >Caching Plays...</span
+          >
+          <span class="header-pill">Team Video Playbook</span>
+        </div>
       </div>
 
       <!-- Body -->
@@ -358,10 +382,9 @@
               autoplay
               muted
               playsinline
+              preload="auto"
               width="100%"
-              src="./videos/1-3-1.mp4"
               title="12U Lady Lions Play Video"
-              type="video/mp4"
             ></video>
           </div>
 
@@ -409,11 +432,8 @@
       // =========================================================================
       // COACH'S PLAYBOOK DATA - EDIT THIS SECTION TO ADD/UPDATE PLAYS
       // =========================================================================
-      // Instructions:
-      // 1. Replace "PASTE_YOUTUBE_ID_HERE" with the 11-character ID from your Unlisted YouTube link.
-      //    Example Link: https://youtu.be/dQw4w9WgXcQ  -->  ID is: dQw4w9WgXcQ
-      //    Example Link: https://www.youtube.com/watch?v=dQw4w9WgXcQ  -->  ID is: dQw4w9WgXcQ
-      // 2. Set `isDefault: true` on ONE play to make it load automatically when parents visit.
+      // Note: Whenever you add or change videos here, update `CACHE_VERSION` in
+      // `sw.js` (e.g., "v1" -> "v2") so phones automatically download the new plays!
       // =========================================================================
 
       const playsData = [
@@ -426,7 +446,6 @@
         //   cues: "",
         //   isDefault: true,
         // },
-
         // {
         //   category: "Offense",
         //   title: "Base 1",
@@ -459,8 +478,6 @@
         //   cues: "• This is our option 3 offense",
         //   isDefault: false,
         // },
- 
-
         {
           category: "Offense",
           title: "Press Break 1",
@@ -479,7 +496,6 @@
         //   cues: "• This is our option 1 defense.",
         //   isDefault: false,
         // },
-
         {
           category: "Defense",
           title: "Man-D (Base)",
@@ -490,7 +506,7 @@
         },
 
         // --- INBOUND ---
-                {
+        {
           category: "Inbound",
           title: "Box 1",
           youtubeId: "L5hIm_ASzCI",
@@ -532,6 +548,7 @@
       const displayTitle = document.getElementById("display-title");
       const displayCategory = document.getElementById("display-category");
       const displayCues = document.getElementById("display-cues");
+      const offlineStatus = document.getElementById("offline-status");
 
       let buttonElements = [];
 
@@ -558,13 +575,14 @@
           displayCues.textContent =
             play.cues || "No coaching cues added for this play.";
 
-          // Load and auto-play the looping MP4 video
-          nativeVideoPlayer.src = play.videoFile.trim();
+          // Encode spaces in filenames safely (e.g., "Flex 1.mp4" -> "Flex%201.mp4")
+          const encodedPath = encodeURI(play.videoFile.trim());
+          nativeVideoPlayer.src = encodedPath;
           nativeVideoPlayer.load();
           const playPromise = nativeVideoPlayer.play();
           if (playPromise !== undefined) {
             playPromise.catch(() => {
-              // Autoplay fallback if browser blocks initial playback before tap
+              // Autoplay fallback if browser requires user interaction first
             });
           }
         } catch (error) {
@@ -579,7 +597,6 @@
        */
       function buildMenu() {
         try {
-          // Extract unique categories in order
           const categories = [...new Set(playsData.map((p) => p.category))];
 
           categories.forEach((cat) => {
@@ -612,7 +629,6 @@
             menuContainer.appendChild(groupDiv);
           });
 
-          // Find the designated default play (or fallback to the first play)
           const defaultIndex = playsData.findIndex((p) => p.isDefault === true);
           loadPlay(defaultIndex !== -1 ? defaultIndex : 0);
         } catch (error) {
@@ -621,11 +637,61 @@
       }
 
       /**
+       * Registers Service Worker and pre-caches all active MP4 videos for offline gym use
+       */
+      async function setupOfflineSupport() {
+        try {
+          if ("serviceWorker" in navigator) {
+            await navigator.serviceWorker.register("./sw.js");
+          }
+
+          if ("caches" in window) {
+            const cache = await caches.open("lady-lions-videos-v1");
+            const uniqueVideoUrls = [
+              ...new Set(playsData.map((p) => encodeURI(p.videoFile.trim()))),
+            ];
+
+            let cachedCount = 0;
+            for (const url of uniqueVideoUrls) {
+              const existingMatch = await cache.match(url);
+              if (existingMatch) {
+                cachedCount++;
+                continue;
+              }
+              try {
+                const response = await fetch(url);
+                if (response && response.ok) {
+                  await cache.put(url, response.clone());
+                  cachedCount++;
+                }
+              } catch (fetchErr) {
+                // Likely offline right now; skip uncached video until back online
+              }
+            }
+
+            if (cachedCount === uniqueVideoUrls.length) {
+              offlineStatus.textContent = "✓ Offline Ready";
+            } else if (cachedCount > 0) {
+              offlineStatus.textContent = `${cachedCount}/${uniqueVideoUrls.length} Saved Offline`;
+            } else {
+              offlineStatus.textContent = navigator.onLine
+                ? "Online"
+                : "Offline Mode";
+            }
+          } else {
+            offlineStatus.style.display = "none";
+          }
+        } catch (error) {
+          console.error("Offline caching error:", error);
+          offlineStatus.style.display = "none";
+        }
+      }
+
+      /**
        * Generates an inline Web App Manifest & App Icon + handles Android/iOS install prompts
        */
       function setupInstallPrompt() {
         try {
-          // 1. Generate a crisp 192x192 Lady Lions app icon on a hidden canvas
           const canvas = document.createElement("canvas");
           canvas.width = 192;
           canvas.height = 192;
@@ -646,13 +712,11 @@
 
             const iconDataUrl = canvas.toDataURL("image/png");
 
-            // Attach Apple Touch Icon dynamically
             const appleIcon = document.createElement("link");
             appleIcon.rel = "apple-touch-icon";
             appleIcon.href = iconDataUrl;
             document.head.appendChild(appleIcon);
 
-            // Attach inline Web App Manifest so Chrome/Android allows native install
             const manifest = {
               name: "12U Lady Lions Playbook",
               short_name: "Lady Lions",
@@ -677,13 +741,11 @@
             document.head.appendChild(manifestLink);
           }
 
-          // 2. Manage Install Banner Display (Android/Chrome vs. iPhone/iPad Safari)
           const banner = document.getElementById("install-banner");
           const installBtn = document.getElementById("install-btn");
           const closeBtn = document.getElementById("install-close-btn");
           const installDesc = document.getElementById("install-desc");
 
-          // Do not show if already installed/running in standalone mode or dismissed this session
           const isStandalone =
             window.matchMedia("(display-mode: standalone)").matches ||
             window.navigator.standalone === true;
@@ -696,7 +758,6 @@
 
           let deferredPrompt = null;
 
-          // Android / Desktop Chrome native install prompt event
           window.addEventListener("beforeinstallprompt", (e) => {
             e.preventDefault();
             deferredPrompt = e;
@@ -712,7 +773,6 @@
             banner.classList.remove("visible");
           });
 
-          // iOS Safari detection (shows instructions since iOS doesn't support beforeinstallprompt)
           const isIOS =
             /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
           if (isIOS) {
@@ -733,6 +793,7 @@
 
       // Initialize on page load
       buildMenu();
+      setupOfflineSupport();
       setupInstallPrompt();
     </script>
   </body>
