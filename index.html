@@ -84,6 +84,35 @@
         flex-wrap: wrap;
       }
 
+      /* Top Mode Switcher (Plays vs Glossary) */
+      .mode-tabs {
+        display: flex;
+        background-color: rgba(17, 20, 14, 0.45);
+        border: 1px solid var(--accent-gold);
+        border-radius: 22px;
+        padding: 3px;
+        gap: 4px;
+      }
+
+      .mode-tab-btn {
+        background: transparent;
+        border: none;
+        color: var(--text-light);
+        font-size: 0.8rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        padding: 5px 14px;
+        border-radius: 18px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .mode-tab-btn.active {
+        background-color: var(--accent-gold);
+        color: #161911;
+      }
+
       .header-pill {
         background-color: var(--accent-gold);
         color: #161911;
@@ -251,6 +280,315 @@
         white-space: pre-line;
       }
 
+      /* Interactive Glossary Highlight inside Coach's Notes */
+      .vocab-inline-link {
+        color: var(--accent-gold);
+        font-weight: 700;
+        border-bottom: 1px dashed var(--accent-gold);
+        cursor: pointer;
+        padding: 0 2px;
+        border-radius: 3px;
+        transition: background-color 0.15s ease;
+      }
+
+      .vocab-inline-link:hover {
+        background-color: rgba(179, 163, 105, 0.2);
+      }
+
+      /* Inline Definition Popover Card inside Cues */
+      .inline-vocab-card {
+        display: none;
+        margin-top: 12px;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--accent-gold);
+        border-radius: 6px;
+        padding: 12px 14px;
+      }
+
+      .inline-vocab-card.visible {
+        display: block;
+      }
+
+      .inline-vocab-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 4px;
+      }
+
+      .inline-vocab-term {
+        font-weight: 800;
+        color: var(--accent-gold);
+        font-size: 0.95rem;
+      }
+
+      .inline-vocab-close {
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        cursor: pointer;
+      }
+
+      .inline-vocab-def {
+        font-size: 0.9rem;
+        color: var(--text-light);
+        line-height: 1.45;
+      }
+
+      /* Glossary Section Layout */
+      .vocab-view {
+        display: none;
+        flex: 1;
+        flex-direction: column;
+        padding: 24px 32px;
+        max-width: 1120px;
+        width: 100%;
+        margin: 0 auto;
+        gap: 20px;
+      }
+
+      .vocab-view.active {
+        display: flex;
+      }
+
+      .playbook-body.hidden {
+        display: none;
+      }
+
+      /* Term of the Day Banner */
+      .totd-card {
+        background: linear-gradient(
+          135deg,
+          var(--bg-elevated) 0%,
+          #262d1e 100%
+        );
+        border: 2px solid var(--accent-gold);
+        border-radius: 10px;
+        padding: 18px 20px;
+      }
+
+      .totd-badge {
+        display: inline-block;
+        background-color: var(--accent-gold);
+        color: #161911;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        padding: 3px 10px;
+        border-radius: 12px;
+        margin-bottom: 8px;
+      }
+
+      .totd-term {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: var(--white);
+        margin-bottom: 4px;
+      }
+
+      .totd-def {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      /* Glossary Controls & Sub-mode Toggle */
+      .vocab-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .vocab-search {
+        flex: 1;
+        min-width: 240px;
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-light);
+        padding: 11px 14px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        outline: none;
+      }
+
+      .vocab-search:focus {
+        border-color: var(--accent-gold);
+      }
+
+      .vocab-submode-btns {
+        display: flex;
+        gap: 8px;
+      }
+
+      .submode-btn {
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-light);
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-transform: uppercase;
+        transition: all 0.2s ease;
+      }
+
+      .submode-btn.active {
+        background-color: var(--primary-olive);
+        border-color: var(--accent-gold);
+        color: var(--white);
+      }
+
+      /* Alphabet Filter Bar */
+      .alpha-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .alpha-btn {
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-muted);
+        min-width: 34px;
+        height: 34px;
+        padding: 0 8px;
+        border-radius: 6px;
+        font-size: 0.82rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .alpha-btn:hover {
+        border-color: var(--soft-sage);
+        color: var(--white);
+      }
+
+      .alpha-btn.active {
+        background-color: var(--soft-sage);
+        color: #161911;
+        border-color: var(--soft-sage);
+      }
+
+      /* Glossary Cards Grid */
+      .vocab-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 12px;
+      }
+
+      .vocab-card {
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        border-left: 4px solid var(--primary-olive);
+        border-radius: 8px;
+        padding: 14px 16px;
+        transition: border-color 0.2s ease;
+      }
+
+      .vocab-card:hover {
+        border-left-color: var(--accent-gold);
+      }
+
+      .vocab-card-term {
+        font-size: 1.02rem;
+        font-weight: 800;
+        color: var(--accent-gold);
+        margin-bottom: 5px;
+      }
+
+      .vocab-card-def {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        line-height: 1.45;
+      }
+
+      /* Flashcard Quiz Mode */
+      .flashcard-panel {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 0;
+      }
+
+      .flashcard-panel.active {
+        display: flex;
+      }
+
+      .flashcard-box {
+        width: 100%;
+        max-width: 620px;
+        min-height: 240px;
+        background-color: var(--bg-elevated);
+        border: 2px solid var(--accent-gold);
+        border-radius: 14px;
+        padding: 28px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        user-select: none;
+      }
+
+      .flashcard-label {
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--soft-sage);
+        margin-bottom: 12px;
+      }
+
+      .flashcard-content {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--white);
+        line-height: 1.45;
+      }
+
+      .flashcard-content.answer-mode {
+        font-size: 1.05rem;
+        font-weight: 500;
+        color: var(--text-light);
+      }
+
+      .flashcard-hint {
+        margin-top: 16px;
+        font-size: 0.8rem;
+        color: var(--accent-gold);
+      }
+
+      .flashcard-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+
+      .fc-btn {
+        background-color: var(--primary-olive);
+        border: 1px solid var(--accent-gold);
+        color: var(--white);
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .fc-btn.gold {
+        background-color: var(--accent-gold);
+        color: #161911;
+      }
+
       video {
         width: 100%;
         height: 100%;
@@ -352,6 +690,9 @@
           padding: 14px 12px;
           min-width: 100%;
         }
+        .vocab-view {
+          padding: 16px 12px;
+        }
         .video-wrapper {
           border-radius: 6px;
         }
@@ -364,12 +705,31 @@
       <div class="playbook-header">
         <h1>12U Lady Lions</h1>
         <div class="header-badges">
-          <span class="header-pill">Team Video Playbook</span>
+          <div class="mode-tabs" role="tablist" aria-label="App Sections">
+            <button
+              class="mode-tab-btn active"
+              id="tab-plays"
+              type="button"
+              role="tab"
+              aria-selected="true"
+            >
+              Plays
+            </button>
+            <button
+              class="mode-tab-btn"
+              id="tab-vocab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+            >
+              Glossary
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Body -->
-      <div class="playbook-body">
+      <!-- Body: Video Playbook View -->
+      <div class="playbook-body" id="playbook-view">
         <!-- Right Video Player & Cues -->
         <div class="viewer-area">
           <div class="current-play-meta">
@@ -398,10 +758,92 @@
             <div class="cues-text" id="display-cues">
               Select a play to view coaching notes.
             </div>
+            <div class="inline-vocab-card" id="inline-vocab-card">
+              <div class="inline-vocab-header">
+                <span class="inline-vocab-term" id="inline-vocab-term"
+                  >Term</span
+                >
+                <button
+                  class="inline-vocab-close"
+                  id="inline-vocab-close"
+                  type="button"
+                  aria-label="Close definition"
+                >
+                  ✕
+                </button>
+              </div>
+              <div class="inline-vocab-def" id="inline-vocab-def">
+                Definition
+              </div>
+            </div>
           </div>
         </div>
         <!-- Left Navigation Menu -->
         <div class="sidebar" id="menu-container"></div>
+      </div>
+
+      <!-- Body: Basketball Glossary View -->
+      <div class="vocab-view" id="vocab-view">
+        <!-- Term of the Day Spotlight -->
+        <div class="totd-card">
+          <div class="totd-badge">Term of the Day</div>
+          <div class="totd-term" id="totd-term">Loading...</div>
+          <div class="totd-def" id="totd-def"></div>
+        </div>
+
+        <!-- Search & Mode Switcher (Glossary vs Flashcards) -->
+        <div class="vocab-toolbar">
+          <input
+            type="search"
+            class="vocab-search"
+            id="vocab-search"
+            placeholder="Search 220+ basketball terms (e.g., Screen, Backdoor, Box Out)..."
+            aria-label="Search basketball glossary"
+          />
+          <div class="vocab-submode-btns">
+            <button
+              class="submode-btn active"
+              id="btn-glossary-mode"
+              type="button"
+            >
+              A–Z Glossary
+            </button>
+            <button class="submode-btn" id="btn-flashcard-mode" type="button">
+              Flashcard Quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- Alphabet Filter Pills -->
+        <div class="alpha-bar" id="alpha-bar"></div>
+
+        <!-- Glossary List -->
+        <div class="vocab-grid" id="vocab-grid"></div>
+
+        <!-- Flashcard Quiz Area -->
+        <div class="flashcard-panel" id="flashcard-panel">
+          <div class="flashcard-box" id="flashcard-box">
+            <div class="flashcard-label" id="fc-label">
+              Basketball Term (1 of 220)
+            </div>
+            <div class="flashcard-content" id="fc-content">Term</div>
+            <div class="flashcard-hint" id="fc-hint">
+              Tap card to flip for definition
+            </div>
+          </div>
+          <div class="flashcard-controls">
+            <button class="fc-btn" id="fc-prev" type="button">
+              ← Previous
+            </button>
+            <button class="fc-btn gold" id="fc-flip" type="button">
+              Flip Card
+            </button>
+            <button class="fc-btn" id="fc-shuffle" type="button">
+              Shuffle
+            </button>
+            <button class="fc-btn" id="fc-next" type="button">Next →</button>
+          </div>
+        </div>
       </div>
     </div>
     <span class="offline-pill" id="offline-status">Caching Plays...</span>
@@ -546,6 +988,949 @@
       ];
 
       // =========================================================================
+      // BASKETBALL VOCABULARY DATA (BASKETBALL VOCABULARY 2026)
+      // =========================================================================
+      const glossaryData = [
+        // A
+        {
+          term: "Air Ball",
+          def: "A shot that misses the rim and the backboard completely.",
+        },
+        {
+          term: "Advance Pass",
+          def: "A pass thrown up the court to a teammate to speed up transition offense.",
+        },
+        {
+          term: "Alley-Oop",
+          def: "A pass thrown near the basket that a player jumps to catch and score in one motion.",
+        },
+        {
+          term: "And-One",
+          def: "A situation where a player is fouled while making a basket and gets one free throw.",
+        },
+        {
+          term: "Anticipation Steal",
+          def: "A defensive move where a player predicts a pass and intercepts it before it reaches the intended receiver.",
+        },
+        { term: "Assist", def: "A pass leading directly to a made basket." },
+        {
+          term: "Attacking the Basket",
+          def: "Driving aggressively toward the hoop to score or create an opportunity.",
+        },
+        {
+          term: "Anchor",
+          def: "The primary defensive player responsible for protecting the paint and contesting shots.",
+        },
+        {
+          term: "Angle Screen",
+          def: "A screen set at an angle to force the defender into a difficult position.",
+        },
+        {
+          term: "Arc",
+          def: "The curved trajectory of a shot, affecting its accuracy.",
+        },
+        {
+          term: "Attack Dribble",
+          def: "A hard dribble used to drive past a defender aggressively.",
+        },
+
+        // B
+        {
+          term: "Backboard",
+          def: "The rectangular board the hoop is attached to.",
+        },
+        {
+          term: "Backdoor Cut",
+          def: "An offensive move where a player cuts behind a defender to receive a pass near the basket.",
+        },
+        {
+          term: "Backcourt",
+          def: "The area of the court behind the half-court line, including the defensive side.",
+        },
+        {
+          term: "Backcourt Violation",
+          def: "When a player crosses into the frontcourt and then proceeds to go back into the backcourt, resulting in a turnover.",
+        },
+        {
+          term: "Back Pivot",
+          def: "When a player with the ball front pivots on the foot furthest from the rim to create space for a shot or pass behind them.",
+        },
+        {
+          term: "Back Screen",
+          def: "When an off-ball player sets a screen on the back of a defensive player to get a teammate open going towards the basket.",
+        },
+        {
+          term: "Back Tap",
+          def: "When a defensive player is chasing a dribbler and knocks the ball away from behind.",
+        },
+        {
+          term: "Balance Hand",
+          def: "The non-shooting hand (left hand for a right-handed player). This hand provides balance to the ball and should not be actively involved in the shot.",
+        },
+        {
+          term: "Ball Fake",
+          def: "A deceptive move using a fake pass or shot to mislead a defender.",
+        },
+        {
+          term: "Ball Movement",
+          def: "Passing the ball efficiently to create open shots.",
+        },
+        {
+          term: "Ball Reversal",
+          def: "The movement of the ball from one side of the court to the other to shift the defense.",
+        },
+        { term: "Ball Side", def: "The side of the floor the ball is on." },
+        {
+          term: "Ball Screen",
+          def: "A screen set by an offensive player to free a teammate handling the ball.",
+        },
+        {
+          term: "Bank Shot",
+          def: "A shot that bounces off the backboard before going into the basket.",
+        },
+        {
+          term: "Baseball Pass",
+          def: "A 1-handed pass thrown like a baseball that is commonly used for long passes.",
+        },
+        {
+          term: "Baseline",
+          def: "The lines at each end of the floor that denote the out-of-bounds area.",
+        },
+        {
+          term: "Baseline Drift",
+          def: "A movement where an offensive player slides along the baseline to get open for a corner shot.",
+        },
+        {
+          term: "Basket Cut",
+          def: "A cut by an offensive player directly to the basket.",
+        },
+        {
+          term: "Behind The Back Dribble",
+          def: "A dribble move where a player changes dribbling hands by bouncing the ball behind their back.",
+        },
+        {
+          term: "Blind Pig",
+          def: "An action where a player flashes to receive a pass and then hits a teammate cutting backdoor for a layup.",
+        },
+        {
+          term: "Blindside Screen",
+          def: "A screen set where the defender does not see it coming, often resulting in an effective pick.",
+        },
+        {
+          term: "Blitz",
+          def: "Another term for trapping, often on ball screens.",
+        },
+        { term: "BLOB", def: "An acronym for baseline out of bounds plays." },
+        {
+          term: "Block (Defensive Foul)",
+          def: "A foul that occurs when a defensive player illegally impedes the path of the offensive player.",
+        },
+        {
+          term: "Block",
+          def: "The rectangles outside the key at each end of the floor.",
+        },
+        {
+          term: "Blocked Shot",
+          def: "When a defensive player knocks a shot out of the air (while the ball is ascending).",
+        },
+        {
+          term: "Boomerang",
+          def: "When an offensive player passes to a teammate who immediately passes back to the original player.",
+        },
+        {
+          term: "Bounce Pass",
+          def: "A pass that bounces off the floor before reaching a teammate.",
+        },
+        {
+          term: "Box Out",
+          def: "A fundamental rebounding technique used to establish position and prevent an opponent from getting a rebound.",
+        },
+
+        // C
+        {
+          term: "Carry",
+          def: "A violation where the dribbler puts their hand under the ball while dribbling. This results in a turnover.",
+        },
+        {
+          term: "Center",
+          def: "The '5' player on a team. Generally the biggest player who plays closest to the rim.",
+        },
+        {
+          term: "Center Circle",
+          def: "The circle at half court where the jump ball occurs.",
+        },
+        {
+          term: "Chin The Ball",
+          def: "Holding the basketball securely under the chin after securing a rebound to protect it from defenders.",
+        },
+        {
+          term: "Charge",
+          def: "An offensive foul where a player runs into a stationary defender.",
+        },
+        {
+          term: "Cherry Picking",
+          def: "When a player does not get back on defense in hopes of scoring an easy basket when their team gets the ball back.",
+        },
+        {
+          term: "Chest Pass",
+          def: "A 2-hand pass thrown from the chest to the chest of a teammate without bouncing.",
+        },
+        {
+          term: "Closeout",
+          def: "A defensive technique where a player quickly moves to contest a shooter.",
+        },
+        {
+          term: "Contest",
+          def: "When a defensive player is close enough to a shooter to make the shot more difficult, usually by putting their hands up.",
+        },
+        {
+          term: "Crossover Dribble",
+          def: "A move where a player quickly switches the ball from one hand to another to change direction.",
+        },
+        {
+          term: "Cross Screen",
+          def: "A screen that occurs when a player goes across the court to screen for a teammate. Commonly used to free a player in the post.",
+        },
+        {
+          term: "Curl",
+          def: "When a player comes off a screen and curls back towards the basket for a pass.",
+        },
+        {
+          term: "Cut",
+          def: "A quick movement by an offensive player to get open for a pass.",
+        },
+
+        // D
+        {
+          term: "Dead Ball",
+          def: "A situation where play is stopped due to a whistle, foul, or violation.",
+        },
+        {
+          term: "Defense",
+          def: "The team without the ball. The goal of defense is to stop the opponent from scoring.",
+        },
+        {
+          term: "Defensive Rebound",
+          def: "A rebound secured by the defense after a missed shot.",
+        },
+        {
+          term: "Defensive Stance",
+          def: "An athletic stance used to stay in front of an offensive player (knees bent, arms out).",
+        },
+        {
+          term: "Deflection",
+          def: "When a defensive player gets a hand on the ball.",
+        },
+        {
+          term: "Deny Defense",
+          def: "A defensive technique used to prevent a pass to an offensive player by staying in the passing lane.",
+        },
+        {
+          term: "Dip",
+          def: "When a shooter brings the ball down (to gain power) before lifting the ball in the shooting motion.",
+        },
+        {
+          term: "Double Double",
+          def: "When a player tallies 10 or more of 2 statistical categories.",
+        },
+        {
+          term: "Double Dribble",
+          def: "A violation that occurs when a player stops dribbling and then restarts or when a player dribbles with 2 hands. This results in a turnover.",
+        },
+        {
+          term: "Double Foul",
+          def: "When players on each team foul simultaneously resulting in a foul on both players.",
+        },
+        {
+          term: "Double Screen",
+          def: "When 2 players without the ball stand side by side to screen for a teammate.",
+        },
+        {
+          term: "Double Team",
+          def: "Two defenders guarding one offensive player.",
+        },
+        {
+          term: "Drag Screen",
+          def: "A screen set in transition to create a scoring opportunity before the defense is set.",
+        },
+        {
+          term: "Dribble Penetration",
+          def: "Driving into the defense off the dribble to create scoring opportunities.",
+        },
+        {
+          term: "Drop Step",
+          def: "A low post move where a player pivots and steps toward the basket for a shot.",
+        },
+        {
+          term: "Dump Pass",
+          def: "A short pass made in the paint to a teammate for an easy score.",
+        },
+
+        // E
+        {
+          term: "Elbow",
+          def: "The corner area of the free-throw line where players often take mid-range shots.",
+        },
+        {
+          term: "Elevator Screen",
+          def: "When 2 players set a screen that allows an offensive player to run between them before sliding together (closing the elevator doors).",
+        },
+        {
+          term: "Entry Pass",
+          def: "A pass that initiates an offensive play, usually into the post.",
+        },
+        {
+          term: "Euro Step",
+          def: "A two-step move used to evade defenders when driving to the basket.",
+        },
+
+        // F
+        { term: "Face Up", def: "Squaring up to the basket." },
+        {
+          term: "Fadeaway",
+          def: "A shot taken while jumping away from the basket.",
+        },
+        {
+          term: "Fast Break",
+          def: "A quick offensive attack following a defensive stop.",
+        },
+        {
+          term: "Field Goal",
+          def: "A shot taken from anywhere but the free throw line.",
+        },
+        {
+          term: "Flagrant Foul",
+          def: "A foul deemed excessive or unnecessary, resulting in free throws and the ball for the opposing team.",
+        },
+        {
+          term: "Flare (Or Fade) Screen",
+          def: "A screen set for a shooter moving away from the ball.",
+        },
+        {
+          term: "Flat Screen",
+          def: "A ball screen that is set with the screener’s chest facing half court, allowing the dribbler to go either way off the screen.",
+        },
+        {
+          term: "Flex Offense",
+          def: "A structured offensive system based on screening and cutting.",
+        },
+        {
+          term: "Flipping A Screen",
+          def: "When a screener acts like they are going to set a ball screen on one side and at the last moment moves to set the screen on the other side.",
+        },
+        {
+          term: "Floater",
+          def: "A shot used to score over taller defenders at the rim, taken on the move with high arc.",
+        },
+        { term: "Flop", def: "Intentionally falling to try and draw a foul." },
+        { term: "Foul", def: "A violation of the rules." },
+        {
+          term: "Free Throw",
+          def: "An unguarded shot from 15 feet worth 1 point that is awarded for certain fouls.",
+        },
+        {
+          term: "Free Throw Line",
+          def: "The line 15 feet from the hoop where players attempt free throws from.",
+        },
+        {
+          term: "Front Court",
+          def: "The half of the court on which a team attempts to score.",
+        },
+        {
+          term: "Front Pivot",
+          def: "When a player pivots by stepping forward with 1 foot.",
+        },
+        {
+          term: "Front The Post",
+          def: "A defensive strategy where the post defender plays in front of the post player (between them and the ball) to discourage an entry pass.",
+        },
+        {
+          term: "Full-Court Press",
+          def: "A defensive strategy applying pressure across the entire court.",
+        },
+
+        // G
+        {
+          term: "Gather",
+          def: "When a player picks the ball up from a dribble and goes into a layup or shot.",
+        },
+        {
+          term: "Get",
+          def: "An offensive action where a player passes to a teammate and sprints after their pass to get a handoff back and attack the basket.",
+        },
+        {
+          term: "Give-and-Go",
+          def: "A play where a player passes the ball, then cuts to the basket for a return pass.",
+        },
+        {
+          term: "Guard",
+          def: "A perimeter position responsible for handling the ball and setting up offense.",
+        },
+
+        // H
+        {
+          term: "Half Court Line",
+          def: "The line at half court that divides the backcourt and frontcourt.",
+        },
+        {
+          term: "Half-Court Set",
+          def: "A structured offensive possession in the half-court.",
+        },
+        {
+          term: "Hammer",
+          def: "A back screen set on the weak side that is meant to free a teammate for a corner 3. The defender does not see the screen coming.",
+        },
+        {
+          term: "Hand Off",
+          def: "An offensive action where a player hands the ball off to a teammate to try to create a driving lane.",
+        },
+        {
+          term: "Help Defense",
+          def: "Defensive support from teammates when an opponent drives past the primary defender.",
+        },
+        {
+          term: "Help Side",
+          def: "A defensive term for the side of the floor the ball is not on.",
+        },
+        {
+          term: "Help The Helper",
+          def: "A defensive concept whereby a teammate rotates to cover for another teammate who is helping on the ball.",
+        },
+        {
+          term: "Hesitation Move",
+          def: "A dribble move where the dribbler slows down before speeding up to go past their defender.",
+        },
+        {
+          term: "Hi Lo",
+          def: "An offensive action where the ball is entered to a player around the free throw line (the hi player) who looks to hit a post player in front of the rim (the low player).",
+        },
+        {
+          term: "High Post",
+          def: "The area near the free-throw line where post players can operate.",
+        },
+        {
+          term: "Hook Shot",
+          def: "A 1-hand shot taken close to the basket by turning sideways and flicking the ball over their head towards the hoop.",
+        },
+        {
+          term: "Hop",
+          def: "A shooting method that involves making a small hop into the shot, landing on both feet at the same time.",
+        },
+        {
+          term: "Horns",
+          def: "An offensive set with a point guard up top, a player on each elbow, and a player in each corner.",
+        },
+
+        // I
+        {
+          term: "Ice",
+          def: "A ball screen defense that does not allow the dribbler to use the screen and is meant to keep the ball on 1 side of the floor.",
+        },
+        {
+          term: "Illegal Screen",
+          def: "A screen that is set by a moving player. This is a foul.",
+        },
+        {
+          term: "In And Out Dribble",
+          def: "A dribble move where the player brings the ball towards the center of their body before keeping it in the same hand and bringing it back out to go past the defense.",
+        },
+        {
+          term: "Inbound Play",
+          def: "A set play used to pass the ball in from out of bounds.",
+        },
+        {
+          term: "Intentional Foul",
+          def: "A foul that is not trying to make a play on the ball. This results in free throws and the ball for the opposing team.",
+        },
+        {
+          term: "Isolation (ISO)",
+          def: "A play designed to create a one-on-one scoring opportunity.",
+        },
+
+        // J
+        {
+          term: "Jab Step",
+          def: "A quick step taken by a player with the ball to set up a defender for a drive or shot.",
+        },
+        {
+          term: "Jump Ball",
+          def: "A method of starting play where the referee tosses the ball into the air between two players.",
+        },
+        {
+          term: "Jump To The Ball",
+          def: "A defensive concept where all players move with the ball on any pass, bringing them closer to the ball.",
+        },
+        { term: "Jump Shot", def: "A shot taken while jumping in the air." },
+        {
+          term: "Jump Stop",
+          def: "When a player makes a small jump and lands on both feet at the same time, allowing them to pivot on either foot.",
+        },
+        {
+          term: "Junk Defense",
+          def: "A combination of zone and man defense used to target specific offensive threats.",
+        },
+
+        // K
+        {
+          term: "Keep",
+          def: "An offensive action where a player fakes a handoff to a teammate and then attacks.",
+        },
+        {
+          term: "Kick-Out Pass",
+          def: "A pass made from inside the paint to an open perimeter shooter.",
+        },
+        {
+          term: "Key (Paint)",
+          def: "The rectangular area near the basket, also called the lane.",
+        },
+
+        // L
+        {
+          term: "L Cut",
+          def: "A cut made in the shape of an 'L', with a player generally coming up the lane before popping out to the wing.",
+        },
+        {
+          term: "Lane Violation",
+          def: "A violation for stepping into the paint too early on a free throw attempt.",
+        },
+        { term: "Layup", def: "A close-range shot off the backboard." },
+        {
+          term: "Lift",
+          def: "When a player (usually in the corner) rises to the wing to create space for a teammate rolling to the rim. Also referred to as shake.",
+        },
+        {
+          term: "Lob Pass",
+          def: "A pass over the top of a defender. Often used to feed a post player who is being fronted.",
+        },
+        {
+          term: "Low Post",
+          def: "The area near the basket where post players operate offensively.",
+        },
+
+        // M
+        {
+          term: "Man-to-Man Defense",
+          def: "A defensive scheme where each player guards a specific opponent.",
+        },
+        {
+          term: "Matchup Zone",
+          def: "A zone defense where players guard whoever is in their area man-to-man.",
+        },
+        {
+          term: "Mid-Range Shot",
+          def: "A shot taken between the paint and the three-point line.",
+        },
+        {
+          term: "Mismatch",
+          def: "An advantageous matchup for an offensive player.",
+        },
+        {
+          term: "Motion Offense",
+          def: "A fluid offensive system based on player movement and screens rather than set plays.",
+        },
+
+        // N
+        {
+          term: "No-Look Pass",
+          def: "A deceptive pass made without looking directly at the receiver.",
+        },
+
+        // O
+        {
+          term: "Offense",
+          def: "The team with the ball that is attempting to score.",
+        },
+        {
+          term: "Offensive Rebound",
+          def: "A rebound collected by the offensive team after a missed shot.",
+        },
+        {
+          term: "Officials",
+          def: "The referees who enforce the rules of the game.",
+        },
+        {
+          term: "On-Ball Defense",
+          def: "Defensive positioning against the ball handler.",
+        },
+        {
+          term: "Open Post",
+          def: "An offensive formation that places 5 players around the perimeter.",
+        },
+        { term: "Outlet Pass", def: "A quick pass to start a fast break." },
+        {
+          term: "Overhead Pass",
+          def: "A 2-hand pass made from above the head, similar to a soccer throw-in.",
+        },
+        {
+          term: "Overtime",
+          def: "If the game is tied at the end of 4 quarters, a short period played to decide the winner.",
+        },
+
+        // P
+        {
+          term: "Packline Defense",
+          def: "A popular man-to-man defense strategy based on keeping the ball out of the paint.",
+        },
+        {
+          term: "Paint",
+          def: "The rectangular area from below the hoop, going up to the free throw line.",
+        },
+        { term: "Palming", def: "See carry." },
+        {
+          term: "Pass Fake",
+          def: "When a player acts like they are going to pass the ball but doesn’t.",
+        },
+        {
+          term: "Penetration",
+          def: "When a player dribbles the ball towards the basket.",
+        },
+        { term: "Pick", def: "See screen." },
+        {
+          term: "Pick And Pop",
+          def: "When a player sets a ball screen and then pops out to the perimeter for a shot.",
+        },
+        {
+          term: "Pick And Roll",
+          def: "A two-man play involving a ball screen and a roll toward the basket.",
+        },
+        {
+          term: "Pivot",
+          def: "When a player moves 1 foot while keeping the other foot in contact with the floor.",
+        },
+        {
+          term: "Pivot Foot",
+          def: "The foot that must remain stationary while pivoting in place.",
+        },
+        {
+          term: "Point Guard",
+          def: "The player who is the primary ball handler for their team and is responsible for setting up the offense.",
+        },
+        {
+          term: "Possession Arrow",
+          def: "The arrow on the scorer’s table that shows which team gets possession of the next jump ball or at the start of the next quarter.",
+        },
+        {
+          term: "Post Up",
+          def: "When a player catches the ball close to the basket facing away from the hoop.",
+        },
+        {
+          term: "Power Position",
+          def: "A position of strength with the ball, characterized by a wide base and 3 points of contact with the ball (both hands and the ribs or shoulder).",
+        },
+        {
+          term: "Press",
+          def: "A full-court defense used to try and force turnovers.",
+        },
+        {
+          term: "Press Breaker",
+          def: "A strategy used to advance the ball against a full-court press.",
+        },
+        { term: "Pullup", def: "A jump shot taken off the dribble." },
+        {
+          term: "Putback",
+          def: "When an offensive player gets an offensive rebound and immediately shoots.",
+        },
+
+        // Q
+        {
+          term: "Quick Hitter",
+          def: "A fast offensive play designed for an immediate shot.",
+        },
+
+        // R
+        { term: "Rebound", def: "Securing possession after a missed shot." },
+        {
+          term: "Reject (The Screen)",
+          def: "When a ball handler attacks opposite the direction of a screen.",
+        },
+        {
+          term: "Rescreen",
+          def: "When a screener sets a screen and then immediately sets a second screen for the same player, usually going the opposite way.",
+        },
+        {
+          term: "Retreat Dribble",
+          def: "When a player dribbles backwards to create space and relieve pressure (also referred to as a pullback).",
+        },
+        {
+          term: "Reverse Layup",
+          def: "A layup taken by going under the rim and shooting on the opposite side of where the player started.",
+        },
+        {
+          term: "Reverse Pivot",
+          def: "When a player pivots by moving 1 foot backwards.",
+        },
+        {
+          term: "Rim Protector",
+          def: "A player who specializes in shot-blocking near the basket.",
+        },
+        {
+          term: "Rim Runner",
+          def: "A player who sprints to the rim in transition, generally a post player, looking for a quick score.",
+        },
+        {
+          term: "Rip Thru",
+          def: "When a player with the ball in triple threat moves the ball from one side of the body to the other, usually below their knees or above their head.",
+        },
+
+        // S
+        {
+          term: "Screen (Pick)",
+          def: "An offensive move used to block a defender and create space.",
+        },
+        {
+          term: "Screen The Screener",
+          def: "An offensive action where a player sets a screen and then receives a screen to get open.",
+        },
+        {
+          term: "Seal",
+          def: "A technique where an offensive player uses their body to prevent a defender from getting between them and the basket.",
+        },
+        {
+          term: "Short Corner",
+          def: "An area of the court between the corner and the block, commonly used by offensive teams against a zone defense.",
+        },
+        {
+          term: "Shot Fake",
+          def: "A move where a player acts like they are going to shoot but does not release the ball.",
+        },
+        {
+          term: "Shovel Pass",
+          def: "A short, underhand pass used in close quarters.",
+        },
+        {
+          term: "Sideline",
+          def: "The lines on the sides of the court that mark out of bounds.",
+        },
+        {
+          term: "Sideline Trap",
+          def: "A defensive strategy where two players trap the ball handler near the sideline to force a turnover.",
+        },
+        { term: "Sixth Man", def: "The first player to sub in off the bench." },
+        {
+          term: "Skip Pass",
+          def: "A pass made from one side of the court to the other.",
+        },
+        {
+          term: "Slip Screen",
+          def: "A quick cut to the basket after faking a screen to catch the defense off guard.",
+        },
+        { term: "SLOB", def: "An acronym for sideline out of bounds play." },
+        {
+          term: "Slot",
+          def: "An area of the court straight up from the lane lines (between the top of the key and the wing).",
+        },
+        {
+          term: "Spacing",
+          def: "A concept meant to capture the formation offensive players should be in as well as how close to each other they should be.",
+        },
+        {
+          term: "Spin Dribble",
+          def: "A dribble move where a player reverse pivots 360 degrees to get by a defender.",
+        },
+        {
+          term: "Square Up",
+          def: "When a player turns to face the basket after catching a pass.",
+        },
+        {
+          term: "Staggered Screen",
+          def: "Two screens set in sequence to free a shooter.",
+        },
+        {
+          term: "Step-Back Jumper",
+          def: "A move where the shooter steps back to create space from the defender before shooting.",
+        },
+        {
+          term: "Stride Stop",
+          def: "Similar to a jump stop, except that the feet land separately, with the outside foot hitting first.",
+        },
+        {
+          term: "Strong Side",
+          def: "The side of the floor that the ball is on.",
+        },
+        {
+          term: "Swing Pass",
+          def: "A quick pass that moves the ball from one side of the court to the other to shift the defense.",
+        },
+        { term: "Swish", def: "A made shot that does not hit the rim." },
+        {
+          term: "Switch",
+          def: "When 2 defenders swap what players they are guarding, usually after a screen.",
+        },
+
+        // T
+        {
+          term: "Tag Up",
+          def: "A transition defense strategy where players match up with the player boxing them out on a shot.",
+        },
+        {
+          term: "Technical Foul",
+          def: "A foul outside the spirit of the game. This results in free throws and the ball for the opposing team. Two technical fouls result in an ejection.",
+        },
+        {
+          term: "Three Pointer",
+          def: "A shot taken from beyond the 3-point line.",
+        },
+        {
+          term: "Three Point Play",
+          def: "When a player makes a shot and is fouled, getting a foul shot to earn 3 total points.",
+        },
+        {
+          term: "Timeout",
+          def: "A break in play called by a coach to discuss strategy or rest players.",
+        },
+        {
+          term: "Top Of The Key",
+          def: "The area above the 3-point line in the middle of the floor.",
+        },
+        {
+          term: "Trailer",
+          def: "A player who follows the play in transition, often receiving a pass for a scoring opportunity.",
+        },
+        {
+          term: "Transition Defense",
+          def: "The phase of the game when a team loses possession and must get back and stop their opponent from scoring.",
+        },
+        {
+          term: "Transition Offense",
+          def: "A fast-paced attack following a defensive stop.",
+        },
+        {
+          term: "Trap",
+          def: "A defensive strategy involving two players pressuring the ball handler.",
+        },
+        {
+          term: "Travel",
+          def: "A violation when a player takes too many steps without dribbling the ball, resulting in a turnover.",
+        },
+        {
+          term: "Triple Threat",
+          def: "The position a player assumes after receiving the ball, allowing them to pass, dribble, or shoot.",
+        },
+        {
+          term: "Turnover",
+          def: "A mistake that results in the opposing team gaining possession of the ball.",
+        },
+        {
+          term: "Twirl",
+          def: "When a player who receives a screen curls and sets a screen for the player who just screened for them.",
+        },
+
+        // U
+        {
+          term: "UCLA Cut",
+          def: "A cut from the perimeter to the low post, typically following a screen at the top of the key.",
+        },
+        {
+          term: "Underhand Layup",
+          def: "A layup executed with an underhand motion, often used to finish at the rim softly.",
+        },
+        {
+          term: "Up Screen",
+          def: "A screen set by an offensive player moving from a lower position to a higher position on the court.",
+        },
+        {
+          term: "Up-and-Under",
+          def: "A post move involving a fake shot followed by a step through.",
+        },
+
+        // V
+        {
+          term: "V Cut",
+          def: "When an offensive player sprints towards the rim and then back out in a V shape in an attempt to get open.",
+        },
+        {
+          term: "Violation",
+          def: "Anything that breaks the rules of the game.",
+        },
+
+        // W
+        {
+          term: "Weak Side",
+          def: "The side of the court opposite the ball, where help defenders are positioned.",
+        },
+        {
+          term: "Wing",
+          def: "The area on the court outside the three-point line and near the free-throw line extended.",
+        },
+        {
+          term: "Wraparound Pass",
+          def: "A pass thrown around a defender to reach a teammate.",
+        },
+
+        // Z
+        {
+          term: "Zipper Cut",
+          def: "A cut where a player moves from the baseline up the lane to receive the ball near the top of the key.",
+        },
+        {
+          term: "Zone Defense",
+          def: "A defensive strategy where players cover specific areas rather than guarding a single opponent.",
+        },
+        {
+          term: "Zone Offense",
+          def: "Strategies used to attack zone defenses and try to score.",
+        },
+        {
+          term: "Zone Press",
+          def: "A defensive scheme that applies pressure in the full court while maintaining zone principles.",
+        },
+        {
+          term: "Zoom",
+          def: "An offensive action where a down screen is followed by a dribble handoff.",
+        },
+
+        // #'s
+        {
+          term: "1-2 Step",
+          def: "A shooting footwork method characterized by taking 2 steps into the shot. For a righty, they would usually step left foot followed by right foot.",
+        },
+        {
+          term: "1-2-1-1 Press",
+          def: "A full-court press (often called a diamond) that attempts to trap the first pass and force a quick turnover.",
+        },
+        {
+          term: "1-2-2 Defense",
+          def: "A zone defense that can be played half court or full court and with or without trapping.",
+        },
+        {
+          term: "1-3-1 Zone",
+          def: "A zone defense with 1 player up top, 3 across the free throw line, and 1 under the rim. Forces the opponent to throw long passes.",
+        },
+        {
+          term: "2-3 Zone",
+          def: "A zone defense with 2 players up top and 3 along the baseline. This is the most common type of zone.",
+        },
+        {
+          term: "3-2 Zone",
+          def: "A zone defense with 3 players across the free throw line and a player on each block.",
+        },
+        {
+          term: "3 Seconds",
+          def: "A violation that occurs when an offensive player is in the key for more than :03, resulting in a turnover.",
+        },
+        {
+          term: "4 Out, 1 In Motion",
+          def: "An offensive set with 4 players on the perimeter and 1 by the rim.",
+        },
+        {
+          term: "5 Out",
+          def: "An offensive set where all 5 players are positioned on the perimeter.",
+        },
+        {
+          term: "5 Second Violation",
+          def: "A violation that occurs when a player does not pass the ball inbounds in the allotted :05.",
+        },
+        {
+          term: "5 Seconds Closely Guarded",
+          def: "A violation that occurs when a player dribbles without attacking for :05 or more while not attacking the basket.",
+        },
+        {
+          term: "10 Second Violation",
+          def: "A violation that occurs when the offensive team does not get the ball into the forecourt within the allotted :10, resulting in a turnover.",
+        },
+      ];
+
+      // =========================================================================
       // APPLICATION LOGIC
       // =========================================================================
       const menuContainer = document.getElementById("menu-container");
@@ -554,8 +1939,67 @@
       const displayCategory = document.getElementById("display-category");
       const displayCues = document.getElementById("display-cues");
       const offlineStatus = document.getElementById("offline-status");
+      const inlineVocabCard = document.getElementById("inline-vocab-card");
+      const inlineVocabTerm = document.getElementById("inline-vocab-term");
+      const inlineVocabDef = document.getElementById("inline-vocab-def");
 
       let buttonElements = [];
+
+      /**
+       * Highlights matching basketball glossary terms inside Coach's Notes
+       * so players can tap any highlighted word to read its definition inline.
+       */
+      function renderNotesWithVocab(rawText) {
+        displayCues.innerHTML = "";
+        inlineVocabCard.classList.remove("visible");
+
+        if (!rawText) {
+          displayCues.textContent = "No coaching cues added for this play.";
+          return;
+        }
+
+        // Escape HTML first for safety
+        const escaped = rawText
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+
+        // Match terms of 4+ characters (longest first) on word boundaries
+        const sortedTerms = [...glossaryData]
+          .filter((v) => v.term.length >= 4)
+          .sort((a, b) => b.term.length - a.term.length);
+
+        const pattern = new RegExp(
+          `\\b(${sortedTerms
+            .map((v) => v.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+            .join("|")})\\b`,
+          "gi",
+        );
+
+        displayCues.innerHTML = escaped.replace(pattern, (match) => {
+          return `<span class="vocab-inline-link" data-term="${match}">${match}</span>`;
+        });
+
+        displayCues.querySelectorAll(".vocab-inline-link").forEach((el) => {
+          el.addEventListener("click", () => {
+            const clickedTerm = el.getAttribute("data-term").toLowerCase();
+            const entry = glossaryData.find(
+              (v) => v.term.toLowerCase() === clickedTerm,
+            );
+            if (entry) {
+              inlineVocabTerm.textContent = entry.term;
+              inlineVocabDef.textContent = entry.def;
+              inlineVocabCard.classList.add("visible");
+            }
+          });
+        });
+      }
+
+      document
+        .getElementById("inline-vocab-close")
+        .addEventListener("click", () => {
+          inlineVocabCard.classList.remove("visible");
+        });
 
       /**
        * Loads the selected .mp4 play into the looping native HTML5 video player
@@ -574,11 +2018,10 @@
             }
           });
 
-          // Update play metadata and coaching cues
+          // Update play metadata and coaching cues with interactive vocab links
           displayCategory.textContent = play.category;
           displayTitle.textContent = play.title;
-          displayCues.textContent =
-            play.cues || "No coaching cues added for this play.";
+          renderNotesWithVocab(play.cues);
 
           // Encode spaces in filenames safely (e.g., "Flex 1.mp4" -> "Flex%201.mp4")
           const encodedPath = encodeURI(play.videoFile.trim());
@@ -595,6 +2038,218 @@
           displayCues.textContent =
             "Unable to load video. Please verify the MP4 file path.";
         }
+      }
+
+      /**
+       * Initializes the Basketball Glossary section (Term of the Day, A-Z Glossary, Flashcards)
+       */
+      function setupGlossary() {
+        const tabPlays = document.getElementById("tab-plays");
+        const tabVocab = document.getElementById("tab-vocab");
+        const playbookView = document.getElementById("playbook-view");
+        const vocabView = document.getElementById("vocab-view");
+
+        const vocabSearch = document.getElementById("vocab-search");
+        const alphaBar = document.getElementById("alpha-bar");
+        const vocabGrid = document.getElementById("vocab-grid");
+        const flashcardPanel = document.getElementById("flashcard-panel");
+        const btnGlossaryMode = document.getElementById("btn-glossary-mode");
+        const btnFlashcardMode = document.getElementById("btn-flashcard-mode");
+
+        // Top Header Tab Switching
+        tabPlays.addEventListener("click", () => {
+          tabPlays.classList.add("active");
+          tabPlays.setAttribute("aria-selected", "true");
+          tabVocab.classList.remove("active");
+          tabVocab.setAttribute("aria-selected", "false");
+          playbookView.classList.remove("hidden");
+          vocabView.classList.remove("active");
+        });
+
+        tabVocab.addEventListener("click", () => {
+          tabVocab.classList.add("active");
+          tabVocab.setAttribute("aria-selected", "true");
+          tabPlays.classList.remove("active");
+          tabPlays.setAttribute("aria-selected", "false");
+          playbookView.classList.add("hidden");
+          vocabView.classList.add("active");
+        });
+
+        // Deterministic Term of the Day based on calendar date
+        const dayIndex =
+          Math.floor(Date.now() / (1000 * 60 * 60 * 24)) % glossaryData.length;
+        document.getElementById("totd-term").textContent =
+          glossaryData[dayIndex].term;
+        document.getElementById("totd-def").textContent =
+          glossaryData[dayIndex].def;
+
+        // Alphabet Filter Buttons
+        let selectedLetter = "ALL";
+        const letters = [
+          "ALL",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "Z",
+          "#",
+        ];
+
+        letters.forEach((letter) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "alpha-btn" + (letter === "ALL" ? " active" : "");
+          btn.textContent = letter;
+          btn.addEventListener("click", () => {
+            selectedLetter = letter;
+            alphaBar
+              .querySelectorAll(".alpha-btn")
+              .forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderGlossary();
+          });
+          alphaBar.appendChild(btn);
+        });
+
+        function renderGlossary() {
+          const query = vocabSearch.value.trim().toLowerCase();
+          vocabGrid.innerHTML = "";
+
+          const filtered = glossaryData.filter((item) => {
+            const firstChar = item.term.charAt(0).toUpperCase();
+            const isNumber = /^[0-9]/.test(firstChar);
+
+            const matchesLetter =
+              selectedLetter === "ALL" ||
+              (selectedLetter === "#" && isNumber) ||
+              firstChar === selectedLetter;
+
+            const matchesQuery =
+              !query ||
+              item.term.toLowerCase().includes(query) ||
+              item.def.toLowerCase().includes(query);
+
+            return matchesLetter && matchesQuery;
+          });
+
+          if (filtered.length === 0) {
+            vocabGrid.innerHTML = `<div style="color: var(--text-muted); padding: 12px;">No glossary terms matched your search.</div>`;
+            return;
+          }
+
+          filtered.forEach((item) => {
+            const card = document.createElement("div");
+            card.className = "vocab-card";
+            card.innerHTML = `
+              <div class="vocab-card-term">${item.term}</div>
+              <div class="vocab-card-def">${item.def}</div>
+            `;
+            vocabGrid.appendChild(card);
+          });
+        }
+
+        vocabSearch.addEventListener("input", renderGlossary);
+
+        // Flashcard Quiz State
+        let deck = [...glossaryData];
+        let fcIndex = 0;
+        let showingDef = false;
+
+        const fcLabel = document.getElementById("fc-label");
+        const fcContent = document.getElementById("fc-content");
+        const fcHint = document.getElementById("fc-hint");
+
+        function updateFlashcard() {
+          const current = deck[fcIndex];
+          if (!current) return;
+          if (!showingDef) {
+            fcLabel.textContent = `Basketball Term (${fcIndex + 1} of ${deck.length})`;
+            fcContent.textContent = current.term;
+            fcContent.classList.remove("answer-mode");
+            fcHint.textContent = "Tap card to reveal definition";
+          } else {
+            fcLabel.textContent = `Definition — ${current.term}`;
+            fcContent.textContent = current.def;
+            fcContent.classList.add("answer-mode");
+            fcHint.textContent = "Tap card to flip back to term";
+          }
+        }
+
+        function flipFlashcard() {
+          showingDef = !showingDef;
+          updateFlashcard();
+        }
+
+        document
+          .getElementById("flashcard-box")
+          .addEventListener("click", flipFlashcard);
+        document
+          .getElementById("fc-flip")
+          .addEventListener("click", flipFlashcard);
+
+        document.getElementById("fc-next").addEventListener("click", () => {
+          fcIndex = (fcIndex + 1) % deck.length;
+          showingDef = false;
+          updateFlashcard();
+        });
+
+        document.getElementById("fc-prev").addEventListener("click", () => {
+          fcIndex = (fcIndex - 1 + deck.length) % deck.length;
+          showingDef = false;
+          updateFlashcard();
+        });
+
+        document.getElementById("fc-shuffle").addEventListener("click", () => {
+          for (let i = deck.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [deck[i], deck[j]] = [deck[j], deck[i]];
+          }
+          fcIndex = 0;
+          showingDef = false;
+          updateFlashcard();
+        });
+
+        // Submode Toggle (Glossary vs Flashcards)
+        btnGlossaryMode.addEventListener("click", () => {
+          btnGlossaryMode.classList.add("active");
+          btnFlashcardMode.classList.remove("active");
+          vocabGrid.style.display = "grid";
+          alphaBar.style.display = "flex";
+          vocabSearch.style.display = "block";
+          flashcardPanel.classList.remove("active");
+        });
+
+        btnFlashcardMode.addEventListener("click", () => {
+          btnFlashcardMode.classList.add("active");
+          btnGlossaryMode.classList.remove("active");
+          vocabGrid.style.display = "none";
+          alphaBar.style.display = "none";
+          vocabSearch.style.display = "none";
+          flashcardPanel.classList.add("active");
+          updateFlashcard();
+        });
+
+        renderGlossary();
+        updateFlashcard();
       }
 
       /**
@@ -676,21 +2331,18 @@
 
             if (cachedCount === uniqueVideoUrls.length) {
               offlineStatus.textContent = "✓ Offline Ready";
-              setTimeout(() => (offlineStatus.style.display = "none"), 3000);
             } else if (cachedCount > 0) {
               offlineStatus.textContent = `${cachedCount}/${uniqueVideoUrls.length} Saved Offline`;
             } else {
               offlineStatus.textContent = navigator.onLine
                 ? "Online"
                 : "Offline Mode";
-              setTimeout(() => (offlineStatus.style.display = "none"), 3000);
             }
           } else {
             offlineStatus.style.display = "none";
           }
         } catch (error) {
           console.error("Offline caching error:", error);
-          setTimeout(() => (offlineStatus.style.display = "none"), 5000);
           offlineStatus.style.display = "none";
         }
       }
@@ -801,6 +2453,7 @@
 
       // Initialize on page load
       buildMenu();
+      setupGlossary();
       setupOfflineSupport();
       setupInstallPrompt();
     </script>
